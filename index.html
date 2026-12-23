@@ -1,7 +1,7 @@
 <!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Natal 8-bit</title><style>html,body{margin:0;height:100%;background:#1a0b2e;overflow:hidden}canvas{width:100vw;height:100dvh;display:block;image-rendering:pixelated}</style>
-<canvas id=c width=360 height=640></canvas><script>
-const cv=document.getElementById('c'),x=cv.getContext('2d');x.imageSmoothingEnabled=false;x.scale(2,2);
+<canvas id=c width=540 height=960></canvas><script>
+const cv=document.getElementById('c'),x=cv.getContext('2d');x.imageSmoothingEnabled=false;x.scale(3,3);
 const stars=Array.from({length:90},()=>({x:Math.random()*180,y:Math.random()*150,p:Math.random()*6}));
 let shoot=null;
 function px(a,b,w,h,col){x.fillStyle=col;x.fillRect(a,b,w,h)}
