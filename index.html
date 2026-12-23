@@ -1,0 +1,37 @@
+<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Natal 8-bit</title><style>html,body{margin:0;height:100%;background:#1a0b2e;overflow:hidden}canvas{width:100vw;height:100dvh;display:block;image-rendering:pixelated}</style>
+<canvas id=c width=180 height=320></canvas><script>
+const cv=document.getElementById('c'),x=cv.getContext('2d');x.imageSmoothingEnabled=false;
+const stars=Array.from({length:90},()=>({x:Math.random()*180,y:Math.random()*150,p:Math.random()*6}));
+let shoot=null;
+function px(a,b,w,h,col){x.fillStyle=col;x.fillRect(a,b,w,h)}
+function frame(now){const t=now/1000;
+const g=x.createLinearGradient(0,0,0,320);g.addColorStop(0,'#2a1052');g.addColorStop(1,'#120626');x.fillStyle=g;x.fillRect(0,0,180,320);
+stars.forEach(s=>{x.globalAlpha=.4+.6*Math.abs(Math.sin(t+s.p));px(s.x,s.y,1,1,'#fff')});x.globalAlpha=1;
+// lua crescente
+x.fillStyle='#f5eeda';x.beginPath();x.arc(150,38,13,0,7);x.fill();x.fillStyle='#2a1052';x.beginPath();x.arc(157,34,11,0,7);x.fill();
+// estrela cadente
+if(!shoot&&Math.random()<.005)shoot={x:20+Math.random()*80,y:20,vx:2.2,vy:1.1,life:0};
+if(shoot){shoot.x+=shoot.vx;shoot.y+=shoot.vy;shoot.life++;for(let i=0;i<8;i++)px(shoot.x-i*2,shoot.y-i,2,1,'#fff');if(shoot.life>45)shoot=null}
+// varanda neve
+px(0,235,180,85,'#3a2415');px(0,228,180,10,'#fff');
+for(let i=0;i<9;i++)px(i*22,238,4,50,'#2a180c');px(0,255,180,5,'#4a2f1a');
+// luzinhas
+const cols=['#ff4d6d','#ffd23f','#4dff88','#4dc9ff'];
+for(let i=0;i<16;i++){const lx=6+i*11,ly=232+Math.sin(i)*3;x.globalAlpha=.5+.5*Math.sin(t*3+i);px(lx,ly,3,3,cols[i%4])}x.globalAlpha=1;
+// casal sob cobertor
+px(55,205,70,38,'#c1272d');for(let i=0;i<5;i++)px(55+i*14,205,3,38,'#7a1620');px(55,218,70,3,'#7a1620');
+// ele: cabelo rosa e preto
+px(68,172,20,22,'#f2c9a0');px(66,162,11,16,'#ff6fb5');px(77,162,11,16,'#141414');px(66,160,22,6,'#ff6fb5');
+px(72,182,3,3,'#141414');px(82,182,3,3,'#141414');
+// braço apontando
+const up=Math.sin(t*.8)>0;if(up){px(88,178,16,5,'#f2c9a0');px(102,174,4,6,'#f2c9a0')}
+// ela: cabelo rosa
+px(98,174,18,20,'#f2c9a0');px(96,164,22,14,'#ff8fc7');px(96,176,5,18,'#ff8fc7');px(111,176,5,18,'#ff8fc7');
+px(102,184,3,3,'#141414');px(110,184,3,3,'#141414');
+// canecas
+px(76,200,8,7,'#fff');px(98,200,8,7,'#fff');
+// neve caindo
+for(let i=0;i<40;i++){const sx=(i*47+t*12*(1+i%3))%180,sy=(i*31+t*22)%320;px(sx,sy,2,2,'#fff')}
+requestAnimationFrame(frame)}requestAnimationFrame(frame);
+</script>
